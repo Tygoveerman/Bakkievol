@@ -13,7 +13,7 @@ import { ProductGallery } from "@/components/product/product-gallery";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { containerSizes, rating } from "@/content/home";
+import { containerSizes } from "@/content/home";
 import { faqsByCategory, productIncluded, productSteps } from "@/content/product";
 import { formatMoney, getProduct, getProducts, type Product } from "@/lib/commerce";
 import { routes } from "@/lib/routes";
@@ -219,7 +219,6 @@ async function ProductDetails({
               }))}
               sizes={containerSizes}
               included={productIncluded}
-              rating={rating}
             />
           </div>
         </Container>

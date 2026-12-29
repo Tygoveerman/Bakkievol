@@ -6,7 +6,6 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { PaymentMethods } from "@/components/ui/payment-methods";
-import { Stars } from "@/components/ui/stars";
 import type { ContainerSize } from "@/content/home";
 import { addToCartInlineAction, type AddToCartState } from "@/lib/commerce/actions";
 import { track } from "@/lib/analytics";
@@ -32,7 +31,6 @@ export function ProductBuyBox({
   variants,
   sizes,
   included,
-  rating,
 }: {
   title: string;
   description: string;
@@ -40,7 +38,6 @@ export function ProductBuyBox({
   variants: BuyBoxVariant[];
   sizes: ContainerSize[];
   included: string[];
-  rating: { score: string; count: string };
 }) {
   const popular = sizes.find((s) => s.popular)?.value;
   // Niet-bestelbare formaten tonen we niet (geen grijze "uitverkocht"-knoppen).
@@ -77,23 +74,12 @@ export function ProductBuyBox({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        {badge && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-50 px-2.5 py-1 text-xs font-bold text-accent-700">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-accent-600" />
-            {badge}
-          </span>
-        )}
-        <Link
-          href={`${routes.home}#ervaringen`}
-          className="group/rv inline-flex items-center gap-1.5 text-sm text-navy-500 hover:text-navy-900"
-        >
-          <Stars className="size-3.5" />
-          <span className="font-semibold text-navy-900">{rating.score}/5</span>
-          <span>· Bekijk beoordelingen</span>
-          <Icon name="arrow-right" className="size-3.5 transition-transform group-hover/rv:translate-x-0.5" />
-        </Link>
-      </div>
+      {badge && (
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-50 px-2.5 py-1 text-xs font-bold text-accent-700">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-accent-600" />
+          {badge}
+        </span>
+      )}
 
       <h1 className="mt-3 font-display text-[2rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance text-navy-900 sm:text-[2.5rem]">
         {title} container huren

@@ -5,19 +5,13 @@
  * product- of prijsdata. Prijzen komen altijd uit "@/lib/commerce".
  *
  * LET OP — vóór livegang controleren:
- * - `rating` en `reviews` zijn VOORBEELDEN. Vervangen door echte,
- *   verifieerbare reviews met bron (bijv. Google of Kiyoh).
- * - Claims (iDEAL, levertijden, vergunning) laten bevestigen door Bakkievol.
+ * - Reviews en scores alleen tonen als ze echt en verifieerbaar zijn.
+ * - iDEAL staat niet aan in de checkout (29-12-2026); zie components/ui/payment-methods.tsx.
+ * - Claims (levertijden, vergunning) laten bevestigen door Bakkievol.
  * - Afmetingen per formaat zijn indicatief.
  */
 
 import type { IconName } from "@/components/ui/icon";
-
-export const rating = {
-  score: "4,8",
-  outOf: "5",
-  count: "1.000+",
-};
 
 /** Kort, direct onder de hero. Alleen claims die Bakkievol waarmaakt. */
 export const trustItems: { icon: IconName; title: string; text: string }[] = [
@@ -32,18 +26,13 @@ export const trustItems: { icon: IconName; title: string; text: string }[] = [
     text: "Geen verborgen kosten achteraf",
   },
   {
-    icon: "star",
-    title: `${rating.score}/${rating.outOf} klantbeoordeling`,
-    text: `${rating.count} tevreden klanten`,
-  },
-  {
     icon: "phone",
     title: "Persoonlijk advies",
     text: "Ma – za van 07:00 tot 20:00",
   },
 ];
 
-/** Drie bewijsregels in de hero (geen herhaling van de reviewscore erboven). */
+/** Drie bewijsregels in de hero. */
 export const heroProofPoints = [
   "Morgen geleverd mogelijk",
   "All-in prijzen: brengen, ophalen, verwerking en btw",
@@ -216,35 +205,6 @@ export const whyBakkievol: {
     },
   ],
 };
-
-/** VOORBEELDEN — vervangen door echte reviews met bron. */
-export const reviews: {
-  name: string;
-  place: string;
-  product: string;
-  quote: string;
-}[] = [
-  {
-    name: "Sanne",
-    place: "Alkmaar",
-    product: "6 m³ bouw- en sloopafval",
-    quote:
-      "Gisteren besteld en vandaag stond de container al op de oprit. De prijs was precies wat er op de site stond.",
-  },
-  {
-    name: "Mark",
-    place: "Hoorn",
-    product: "10 m³ grofvuil",
-    quote: "Duidelijke prijs, snel geleverd en netjes opgehaald.",
-  },
-  {
-    name: "Fatima",
-    place: "Zaandam",
-    product: "3 m³ groenafval",
-    quote:
-      "Twijfelde over het formaat, even gebeld en direct goed advies gekregen.",
-  },
-];
 
 export const faqs: { question: string; answer: string }[] = [
   {

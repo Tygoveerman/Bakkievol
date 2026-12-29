@@ -4,8 +4,7 @@ import { RevealText, segmentsToText, type RevealSegment } from "@/components/mot
 import { OrderConfigurator, type ConfiguratorProduct } from "@/components/order/order-configurator";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
-import { Stars } from "@/components/ui/stars";
-import { containerSizes, heroProofPoints, includedInPrice, rating } from "@/content/home";
+import { containerSizes, heroProofPoints, includedInPrice } from "@/content/home";
 import { formatMoney, type Product } from "@/lib/commerce";
 
 const heroTitle: RevealSegment[] = [
@@ -66,26 +65,11 @@ export function Hero({
           style={{ "--hero-photo": "url(/images/hero/hero-groenafval.webp)" } as CSSProperties}
         >
           <div>
-            <a
-              href="#ervaringen"
-              data-reveal="up"
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1.5 pr-3 pl-2 text-sm text-navy-100 ring-1 ring-white/10 transition-colors hover:bg-white/15"
-            >
-              <span className="rounded-full bg-accent-600 px-2 py-0.5 text-xs font-bold text-white">
-                {rating.score}
-              </span>
-              <Stars className="size-3.5" />
-              <span>
-                {rating.count}
-                <span className="hidden sm:inline"> tevreden</span> klanten
-              </span>
-            </a>
-
             <h1
               id="hero-title"
               data-reveal="text"
               aria-label={segmentsToText(heroTitle)}
-              className="mt-7 font-display text-[2.6rem] leading-[0.98] font-extrabold tracking-[-0.04em] sm:text-6xl lg:text-[3.2rem] xl:text-[3.75rem]"
+              className="font-display text-[2.6rem] leading-[0.98] font-extrabold tracking-[-0.04em] sm:text-6xl lg:text-[3.2rem] xl:text-[3.75rem]"
             >
               <RevealText segments={heroTitle} by="word" delay={0} step={70} lineOffset={110} />
             </h1>

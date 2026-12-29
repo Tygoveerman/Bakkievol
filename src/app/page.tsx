@@ -4,7 +4,6 @@ import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
 import { Hero } from "@/components/home/hero";
 import { HowItWorks } from "@/components/home/how-it-works";
-import { Reviews } from "@/components/home/reviews";
 import { SizeGuide } from "@/components/home/size-guide";
 import { WasteTypes } from "@/components/home/waste-types";
 import { WhyBakkievol } from "@/components/home/why-bakkievol";
@@ -48,7 +47,6 @@ export default async function HomePage() {
       <SizeGuide minPrices={getMinPriceByOption(products, "Formaat")} showHelper={false} />
       <HowItWorks moreLink />
       <WhyBakkievol />
-      <Reviews />
       <Faq limit={4} />
       <FinalCta />
     </>

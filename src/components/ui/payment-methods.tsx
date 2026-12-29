@@ -1,15 +1,16 @@
 import Image from "next/image";
 
 /**
- * Betaalmethoden als logo's (officiële payment icons, 38×24). Pas de lijst
- * aan op wat in Shopify Payments daadwerkelijk is geactiveerd (CONCEPT).
+ * Betaalmethoden als logo's (officiële payment icons, 38×24). Alleen wat de
+ * checkout echt aanbiedt (gecontroleerd 29-12-2026). Zet iDEAL en Bancontact
+ * pas terug als ze in Shopify Payments aanstaan.
  */
 const methods = [
-  { name: "iDEAL", src: "/images/payment/ideal.svg" },
   { name: "Visa", src: "/images/payment/visa.svg" },
   { name: "Mastercard", src: "/images/payment/mastercard.svg" },
   { name: "Apple Pay", src: "/images/payment/apple-pay.svg" },
-  { name: "Bancontact", src: "/images/payment/bancontact.svg" },
+  { name: "PayPal", src: "/images/payment/paypal.svg" },
+  { name: "Klarna", src: "/images/payment/klarna.svg" },
 ];
 
 export function PaymentMethods({ className = "" }: { className?: string }) {
