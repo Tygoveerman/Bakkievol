@@ -12,6 +12,8 @@ export const deliveryConfig = {
   sameDayCutoffHour: 11,
   /** Leverdagen: 1 = maandag … 6 = zaterdag. */
   deliveryDays: [1, 2, 3, 4, 5, 6],
+  /** Eerste leverdag (YYYY-MM-DD): vóór deze datum rijdt Bakkievol nog niet. */
+  firstDeliveryDate: "2027-01-02",
   postcodeRanges: [
     [1000, 1299],
     [1380, 1384],
@@ -42,6 +44,12 @@ const dayNames = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrij
 
 /** Schatting van de eerstvolgende leverdag op basis van de huidige tijd in NL. */
 export function getDeliveryEstimate(now: Date): DeliveryEstimate {
+  const first = deliveryConfig.firstDeliveryDate;
+  if (toIsoDate(now) < first) {
+    const isTomorrow = isoTomorrow(now) === first;
+    return { kind: "next", dayLabel: isTomorrow ? "morgen" : dayNames[new Date(`${first}T12:00:00Z`).getUTCDay()] };
+  }
+
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: deliveryConfig.timeZone,
     weekday: "short",
@@ -76,6 +84,7 @@ export function getEarliestDeliveryLabel(now: Date): string {
   const estimate = getDeliveryEstimate(now);
   if (estimate.kind === "today") return "vandaag";
   if (estimate.dayLabel === "morgen") return "morgen";
+  if (toIsoDate(now) < deliveryConfig.firstDeliveryDate) return formatDeliveryDate(deliveryConfig.firstDeliveryDate);
 
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: deliveryConfig.timeZone,
@@ -103,9 +112,25 @@ function toIsoDate(date: Date): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: deliveryConfig.timeZone }).format(date);
 }
 
-/** Morgen (NL-tijd) als vroegst kiesbare leverdatum, in YYYY-MM-DD. */
-export function earliestDeliveryDate(now: Date): string {
+/** Leverdatum als leesbare tekst, bijv. "zaterdag 2 januari". */
+export function formatDeliveryDate(iso: string): string {
+  return new Intl.DateTimeFormat("nl-NL", {
+    timeZone: "UTC",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(new Date(`${iso}T12:00:00Z`));
+}
+
+/** Morgen in NL-tijd, in YYYY-MM-DD. */
+function isoTomorrow(now: Date): string {
   return toIsoDate(new Date(now.getTime() + 24 * 60 * 60 * 1000));
+}
+
+/** Vroegst kiesbare leverdatum (YYYY-MM-DD): morgen, maar nooit vóór de eerste leverdag. */
+export function earliestDeliveryDate(now: Date): string {
+  const tomorrow = isoTomorrow(now);
+  return tomorrow < deliveryConfig.firstDeliveryDate ? deliveryConfig.firstDeliveryDate : tomorrow;
 }
 
 export type DeliveryDateResult = "ok" | "invalid" | "too-early" | "no-delivery-day";

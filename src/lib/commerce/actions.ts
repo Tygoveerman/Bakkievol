@@ -3,7 +3,14 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 
-import { checkDeliveryDate, checkPostcode, isDeliveryComplete } from "@/lib/delivery";
+import {
+  checkDeliveryDate,
+  checkPostcode,
+  deliveryConfig,
+  earliestDeliveryDate,
+  formatDeliveryDate,
+  isDeliveryComplete,
+} from "@/lib/delivery";
 import { routes } from "@/lib/routes";
 import { siteConfig } from "@/lib/site";
 
@@ -106,11 +113,15 @@ export async function saveDeliveryAction(
     };
   }
   if (timing === "date") {
-    const dateCheck = checkDeliveryDate(date, new Date());
+    const now = new Date();
+    const dateCheck = checkDeliveryDate(date, now);
+    const beforeStart = earliestDeliveryDate(now) === deliveryConfig.firstDeliveryDate;
     if (dateCheck !== "ok") {
       const messages = {
         invalid: "Kies een leverdatum.",
-        "too-early": "Kies een datum vanaf morgen. Vandaag nog? Kies dan ‘Zo snel mogelijk’.",
+        "too-early": beforeStart
+          ? `Kies een datum vanaf ${formatDeliveryDate(deliveryConfig.firstDeliveryDate)}.`
+          : "Kies een datum vanaf morgen. Vandaag nog? Kies dan ‘Zo snel mogelijk’.",
         "no-delivery-day": "Op zondag leveren we niet. Kies een dag van maandag t/m zaterdag.",
       };
       return { status: "error", field: "date", message: messages[dateCheck] };

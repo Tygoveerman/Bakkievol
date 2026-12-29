@@ -5,7 +5,7 @@ import { useActionState, useState } from "react";
 import { buttonStyles } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { saveDeliveryAction, type DeliveryState } from "@/lib/commerce/actions";
-import { checkPostcode } from "@/lib/delivery";
+import { checkPostcode, deliveryConfig, formatDeliveryDate } from "@/lib/delivery";
 import { siteConfig } from "@/lib/site";
 
 const initial: DeliveryState = { status: "idle" };
@@ -27,6 +27,10 @@ export function DeliveryForm({
   const [postcode, setPostcode] = useState(defaults.Postcode ?? "");
   const [timing, setTiming] = useState(defaults.Levering === "Op gekozen datum" ? "date" : "asap");
   const check = postcode.trim().length >= 4 ? checkPostcode(postcode) : null;
+
+  // Vóór de start: noem de eerste leverdag in plaats van levering vandaag.
+  const beforeStart = minDate === deliveryConfig.firstDeliveryDate;
+  const firstDay = formatDeliveryDate(deliveryConfig.firstDeliveryDate);
 
   const radio = (name: string, value: string, label: string, hint: string, checked: boolean, onChange?: () => void) => (
     <label
@@ -93,8 +97,8 @@ export function DeliveryForm({
       <fieldset>
         <legend className="font-display text-lg font-bold text-navy-900">Wanneer wil je hem hebben?</legend>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          {radio("timing", "asap", "Zo snel mogelijk", "Voor 11:00 besteld: vaak vandaag nog", timing === "asap", () => setTiming("asap"))}
-          {radio("timing", "date", "Zelf een datum kiezen", "Ma t/m za", timing === "date", () => setTiming("date"))}
+          {radio("timing", "asap", "Zo snel mogelijk", beforeStart ? `Eerste levering: ${firstDay}` : "Voor 11:00 besteld: vaak vandaag nog", timing === "asap", () => setTiming("asap"))}
+          {radio("timing", "date", "Zelf een datum kiezen", beforeStart ? `Vanaf ${firstDay}, ma t/m za` : "Ma t/m za", timing === "date", () => setTiming("date"))}
         </div>
         {timing === "date" && (
           <div className="mt-3 max-w-xs motion-safe:animate-rise">
