@@ -20,7 +20,7 @@ export type CatalogEntry = {
 export const catalog: Record<string, CatalogEntry> = {
   "bouw-en-sloopafval-container": {
     imageFile: "afval-bouw-en-sloopafval.webp",
-    badge: "Meest gekozen",
+    badge: "Aanrader",
     wasteGuide: {
       allowed: ["Hout, kunststof en metaal", "Gips en gipsplaten", "Isolatiemateriaal en glaswol", "Deuren, kozijnen en keukenkastjes", "Sanitair en tegels (in kleine hoeveelheden)", "Vloerbedekking en laminaat"],
       notAllowed: ["Geen asbest of chemisch afval", "Geen verf, kit of oplosmiddelen", "Geen autobanden", "Geen elektrische apparaten"],

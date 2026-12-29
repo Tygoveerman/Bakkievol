@@ -6,9 +6,9 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { whyBakkievol, type ContentPhoto } from "@/content/home";
 import { siteConfig } from "@/lib/site";
 
-/** "Waarom Bakkievol": vertrouwen via echte foto's en concrete redenen. */
+/** "Waarom Bakkievol": foto's en concrete, controleerbare redenen. */
 export function WhyBakkievol() {
-  const { title, intro, photo, secondaryPhoto, photoCaption, reasons } = whyBakkievol;
+  const { title, intro, photo, secondaryPhoto, reasons } = whyBakkievol;
 
   return (
     <section
@@ -31,9 +31,6 @@ export function WhyBakkievol() {
               className="aspect-square rounded-2xl ring-6 ring-navy-50"
             />
           </div>
-          <p className="absolute bottom-4 left-4 max-w-[48%] rounded-2xl bg-white/95 px-4 py-3 text-sm leading-snug font-semibold text-navy-900 shadow-card sm:bottom-18">
-            {photoCaption}
-          </p>
         </div>
 
         {/* Redenen */}

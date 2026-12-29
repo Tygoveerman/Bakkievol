@@ -152,7 +152,8 @@ export type ContentPhoto = {
 };
 
 /**
- * "Waarom Bakkievol". CONCEPT — laat de claims bevestigen en vervang de
+ * "Waarom Bakkievol". Alleen voordelen die op de site zelf te zien zijn; geen
+ * claims over eigen wagens of aantallen zonder bevestiging. CONCEPT: vervang de
  * foto's door ECHTE foto's (bijv. in /public/images/echt/) en zet
  * `placeholder` dan op false.
  */
@@ -161,12 +162,10 @@ export const whyBakkievol: {
   intro: string;
   photo: ContentPhoto;
   secondaryPhoto: ContentPhoto;
-  photoCaption: string;
   reasons: { icon: IconName; title: string; text: string }[];
 } = {
-  title: "Een lokaal bedrijf, geen tussenpersoon",
-  intro:
-    "Bij Bakkievol bestel je direct bij de mensen die je container brengen en ophalen. Korte lijnen, duidelijke afspraken.",
+  title: "Waarom kiezen voor Bakkievol?",
+  intro: "Container huren zonder verrassingen: je weet vooraf wat je bestelt, wat erin mag en wat het kost.",
   photo: {
     src: "/images/temp/container-gevuld.webp",
     alt: "Bakkievol-container geplaatst op een oprit",
@@ -181,27 +180,26 @@ export const whyBakkievol: {
     height: 330,
     placeholder: true,
   },
-  photoCaption: "Elke week tientallen containers in heel Noord-Holland",
   reasons: [
     {
-      icon: "truck",
-      title: "Eigen wagens en chauffeurs",
-      text: "Wij brengen en halen zelf. Geen onderaannemers, wel vaste gezichten.",
+      icon: "recycle",
+      title: "Duidelijk wat erin mag",
+      text: "Per afvalsoort zie je wat wel en niet in de container mag, nog voordat je bestelt.",
     },
     {
-      icon: "map-pin",
-      title: "Lokaal in Noord-Holland",
-      text: "We kennen de regio, dus snel geleverd en netjes geplaatst.",
+      icon: "box",
+      title: "Hulp bij het juiste formaat",
+      text: "Vergelijk de formaten op schaal of kies je klus in de keuzehulp.",
     },
     {
-      icon: "euro",
-      title: "Wat je ziet is wat je betaalt",
-      text: "Eén all-in prijs, vooraf duidelijk. Geen verrassingen op de factuur.",
+      icon: "check",
+      title: "Bestellen zonder account",
+      text: "Je rekent direct af in de beveiligde Shopify-checkout, zonder eerst een account aan te maken.",
     },
     {
       icon: "phone",
-      title: "Echt persoonlijk contact",
-      text: "Bel of mail en je spreekt direct iemand die je klus begrijpt.",
+      title: "Persoonlijk advies",
+      text: "Twijfel je? Bel of mail ons, we denken mee over je klus.",
     },
   ],
 };

@@ -50,7 +50,7 @@ export function SizeGuide({
               >
                 {size.popular && (
                   <span className="absolute -top-3 left-5 rounded-full bg-accent-600 px-3 py-1 text-xs font-bold text-white shadow-cta">
-                    Meest gekozen
+                    Aanrader
                   </span>
                 )}
                 <div className="-mx-1 rounded-xl bg-navy-50 px-2 pt-3 pb-1">

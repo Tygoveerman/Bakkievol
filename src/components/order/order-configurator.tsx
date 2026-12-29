@@ -52,7 +52,7 @@ export function OrderConfigurator({
   const [cardInView, setCardInView] = useState(true);
 
   // Stap 1 eerst: pas na het kiezen van een afvalsoort verschijnt de rest.
-  // Het formaat staat dan standaard op "meest gekozen", zodat er direct een prijs staat.
+  // Het formaat staat dan standaard op de aanrader, zodat er direct een prijs staat.
   const product = products.find((p) => p.handle === selection.handle) ?? null;
   const variantFor = (size: string) => product?.variants.find((v) => v.size === size);
   const isAvailable = (size: string) => Boolean(variantFor(size)?.available);
@@ -275,7 +275,7 @@ export function OrderConfigurator({
                     <span
                       className={`absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full px-2 text-[10px] leading-[18px] font-bold whitespace-nowrap ${checked ? "bg-navy-900 text-white" : "bg-accent-600 text-white"}`}
                     >
-                      Meest gekozen
+                      Aanrader
                     </span>
                   )}
                   <span className="font-display text-base leading-none font-extrabold sm:text-lg">

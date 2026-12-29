@@ -324,7 +324,7 @@ async function EmptyCart() {
         <Icon name="arrow-right" className="size-5" />
       </ButtonLink>
       <div className="mt-8 border-t border-navy-100 pt-6">
-        <p className="text-sm font-semibold text-navy-900">Veel gekozen</p>
+        <p className="text-sm font-semibold text-navy-900">Kies direct je afvalsoort</p>
         <ul className="mt-3 flex flex-wrap justify-center gap-2">
           {popular.map((product) => (
             <li key={product.id}>

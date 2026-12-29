@@ -135,8 +135,7 @@ export function ProductBuyBox({
                   <span
                     className={`absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full px-2 text-[10px] leading-[18px] font-bold whitespace-nowrap ${checked ? "bg-navy-900 text-white" : "bg-accent-600 text-white"}`}
                   >
-                    <span className="sm:hidden">Top keuze</span>
-                    <span className="hidden sm:inline">Meest gekozen</span>
+                    Aanrader
                   </span>
                 )}
                 <span className="font-display text-base leading-none font-extrabold sm:text-lg">
